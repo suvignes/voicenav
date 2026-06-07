@@ -1,0 +1,31 @@
+{
+  "name": "voicenav",
+  "version": "0.1.0",
+  "description": "On-device voice navigation for blind users — Kokoro TTS + Parakeet STT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev":            "vite build --watch",
+    "build":          "vite build",
+    "download-models":"bash scripts/download-models.sh",
+    "copy-wasm":      "node scripts/copy-wasm.mjs",
+    "postbuild":      "npm run copy-wasm",
+    "test":           "vitest run",
+    "test:watch":     "vitest",
+    "test:e2e":       "playwright test",
+    "typecheck":      "tsc --noEmit",
+    "lint":           "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.18.0",
+    "@huggingface/transformers": "^3.4.0",
+    "kokoro-js": "^1.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11",
+    "vitest": "^1.6.0"
+  }
+}

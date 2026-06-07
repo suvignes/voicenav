@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VoiceNav — Microphone Access</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; margin: 0; background: #fafafa; color: #1a1a1a; text-align: center;
+      padding: 24px;
+    }
+    h2 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+    p { font-size: 13px; color: #666; margin: 0 0 20px; max-width: 300px; }
+    button {
+      padding: 10px 24px; border-radius: 8px; border: none;
+      background: #166534; color: #fff; font-size: 14px; font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: #15803d; }
+    .status { margin-top: 16px; font-size: 13px; }
+    .ok { color: #166534; }
+    .err { color: #991b1b; }
+  </style>
+</head>
+<body>
+  <h2>VoiceNav needs microphone access</h2>
+  <p>Click the button below, then allow the microphone when Chrome asks.</p>
+  <button id="grant-btn">Allow microphone</button>
+  <div id="status" class="status"></div>
+
+  <script src="mic-permission.js"></script>
+</body>
+</html>

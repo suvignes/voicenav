@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "VoiceNav",
+  "version": "0.1.0",
+  "description": "Voice navigation using on-device Kokoro TTS and Whisper for low-vision users.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel",
+    "offscreen",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+
+  "background": {
+    "service_worker": "dist/background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "side_panel": {
+    "default_path": "dist/panel/panel.html"
+  },
+
+  "action": {
+    "default_title": "Open VoiceNav",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "models/*",
+        "models/whisper-base/*",
+        "models/whisper-base/onnx/*",
+        "models/Kokoro-82M-v1.0-ONNX/*",
+        "models/Kokoro-82M-v1.0-ONNX/onnx/*",
+        "models/Kokoro-82M-v1.0-ONNX/voices/*",
+        "dist/offscreen/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
